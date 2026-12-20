@@ -8,7 +8,11 @@
     "scheme": "acelerometro",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Se usa el reconocimiento de voz para llenar los campos",
+        "NSMicrophoneUsageDescription": "Se usa el micrófono para dictar el formulario"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +21,11 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.anonymous.Acelerometro"
     },
     "web": {
       "output": "server",
@@ -31,6 +39,13 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Se usa el micrófono para dictar el formulario",
+          "speechRecognitionPermission": "Se usa el reconocimiento de voz para llenar los campos"
         }
       ]
     ],
